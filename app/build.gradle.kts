@@ -1,8 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp") version "2.2.10-2.0.2" // Usa la versión que os dio el profesor en Moodle
-
+    id("com.google.devtools.ksp") version "2.2.10-2.0.2"
 }
 
 android {
@@ -58,7 +57,23 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    // Room 2.8.5 (la versión requerida en la guía)
+
+    // Room 2.8.5 (con room-ktx para corrutinas/suspend)
     implementation("androidx.room:room-runtime:2.8.5")
+    implementation("androidx.room:room-ktx:2.8.5")
     ksp("androidx.room:room-compiler:2.8.5")
+
+    // Retrofit + Gson (Catálogo Online)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // Glide (Imágenes desde Internet)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // ViewModel y LiveData (MVVM)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
+
+    // GPS / Ubicación tienda
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 }

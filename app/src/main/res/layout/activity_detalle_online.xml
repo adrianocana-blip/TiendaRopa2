@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permite hacer scroll si la descripción de la prenda es muy larga -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
+
+    <!-- Contenedor vertical centrado para todos los datos de la prenda -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Foto grande del producto descargada de Internet -->
+        <ImageView
+            android:id="@+id/ivDetalleFoto"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:scaleType="fitCenter" />
+
+        <!-- Nombre de la prenda -->
+        <TextView
+            android:id="@+id/tvDetalleTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textColor="#212121"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Categoría a la que pertenece (hombre o mujer) -->
+        <TextView
+            android:id="@+id/tvDetalleCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#757575"
+            android:textSize="15sp" />
+
+        <!-- Precio del producto -->
+        <TextView
+            android:id="@+id/tvDetallePrecio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="#212121"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Texto con la descripción completa -->
+        <TextView
+            android:id="@+id/tvDetalleDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="#424242"
+            android:textSize="15sp" />
+
+        <!-- Botón para guardar la prenda en Room y poder verla sin Internet -->
+        <Button
+            android:id="@+id/btnGuardarOnlineEnRoom"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="#212121"
+            android:text="Guardar en mi historial"
+            android:textColor="#FFFFFF" />
+
+        <!-- Botón para volver atrás al catálogo -->
+        <Button
+            android:id="@+id/btnVolverDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#757575"
+            android:text="Volver"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</ScrollView>

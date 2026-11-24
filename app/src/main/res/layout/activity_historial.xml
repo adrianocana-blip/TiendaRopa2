@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Contenedor principal en vertical con fondo blanco y márgenes interiores -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,6 +10,7 @@
     android:paddingEnd="32dp"
     android:paddingBottom="32dp">
 
+    <!-- Título de la pantalla -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -18,6 +20,7 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
+    <!-- Línea gris decorativa debajo del título -->
     <View
         android:layout_width="120dp"
         android:layout_height="2dp"
@@ -25,6 +28,7 @@
         android:layout_marginTop="12dp"
         android:background="#7C7C80" />
 
+    <!-- Lista donde salen todas las prendas guardadas en el móvil -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerHistorial"
         android:layout_width="match_parent"
@@ -32,6 +36,7 @@
         android:layout_marginTop="24dp"
         android:layout_weight="1" />
 
+    <!-- Botón de abajo para volver atrás -->
     <Button
         android:id="@+id/botonVolverHistorial"
         android:layout_width="match_parent"

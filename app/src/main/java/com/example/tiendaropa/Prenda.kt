@@ -9,5 +9,10 @@ data class Prenda(
     val id: Int = 0,
     val nombre: String,
     val talla: String,
-    val precio: Double
+    val precio: Double,
+    val latitud: Double? = null,
+    val longitud: Double? = null,
+    val fotoPath: String? = null,
+    val imagenUrl: String? = null,
+    val descripcion: String? = null
 )
