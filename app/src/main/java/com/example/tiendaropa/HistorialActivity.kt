@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 // Pantalla que enseña la lista de prendas guardadas en el móvil
@@ -13,13 +14,15 @@ class HistorialActivity : ComponentActivity() {
 
     private lateinit var dao: PrendaDao
     private lateinit var recyclerView: RecyclerView
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_historial)
 
-        // Prepara la base de datos
+        // Prepara la base de datos y Firebase Auth
         dao = AppDatabase.obtener(this).prendaDao()
+        auth = FirebaseAuth.getInstance()
 
         // Configura la lista para que salga en vertical
         recyclerView = findViewById(R.id.recyclerHistorial)
@@ -38,10 +41,12 @@ class HistorialActivity : ComponentActivity() {
         cargarHistorial()
     }
 
-    // Saca todas las prendas de Room y las mete en la lista
+    // Saca solo las prendas del usuario conectado y las mete en la lista
     private fun cargarHistorial() {
+        val uid = auth.currentUser?.uid ?: return
+
         lifecycleScope.launch {
-            val prendasGuardadas = dao.obtenerTodas()
+            val prendasGuardadas = dao.obtenerPorUsuario(uid)
             recyclerView.adapter = PrendaAdapter(prendasGuardadas) { prendaABorrar ->
                 borrarDeHistorial(prendaABorrar)
             }

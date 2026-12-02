@@ -1,91 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Contenedor principal en vertical con fondo blanco -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="#FAF9F6"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="18dp">
 
-    <!-- Título de la pantalla -->
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
+        android:letterSpacing="0.1"
         android:text="CATÁLOGO ONLINE"
-        android:textColor="#212121"
-        android:textSize="22sp"
+        android:textColor="#1A1A1A"
+        android:textSize="18sp"
         android:textStyle="bold" />
 
-    <!-- Caja de texto para buscar prendas por nombre -->
+    <!-- Buscador -->
     <EditText
         android:id="@+id/etBuscarOnline"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="44dp"
         android:layout_marginTop="12dp"
+        android:background="@drawable/bg_tarjeta_boutique"
         android:hint="Buscar prenda..."
         android:inputType="text"
-        android:padding="10dp" />
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textColor="#1A1A1A"
+        android:textColorHint="#8E8A84"
+        android:textSize="14sp" />
 
-    <!-- Fila horizontal con los tres botones para filtrar por categoría -->
+    <!-- Filtros -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/btnFiltroTodo"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="38dp"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:backgroundTint="#212121"
+            android:background="@drawable/bg_boton_principal"
             android:text="Todo"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
         <Button
             android:id="@+id/btnFiltroHombre"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="38dp"
             android:layout_marginStart="4dp"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:backgroundTint="#757575"
+            android:background="@drawable/bg_boton_borde"
             android:text="Hombre"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textAllCaps="false"
+            android:textColor="#1A1A1A"
+            android:textSize="13sp" />
 
         <Button
             android:id="@+id/btnFiltroMujer"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="38dp"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:backgroundTint="#757575"
+            android:background="@drawable/bg_boton_borde"
             android:text="Mujer"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textAllCaps="false"
+            android:textColor="#1A1A1A"
+            android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- Rueda que gira mientras se descarga la ropa de Internet -->
+    <!-- Rueda de carga -->
     <ProgressBar
         android:id="@+id/progressCatalogo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="32dp"
         android:visibility="gone" />
 
-    <!-- Bloque que solo aparece si falla Internet, con botones para reintentar o ir al modo sin conexión -->
+    <!-- Aviso de error -->
     <LinearLayout
         android:id="@+id/layoutErrorOnline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
+        android:background="@drawable/bg_tarjeta_boutique"
         android:gravity="center"
         android:orientation="vertical"
+        android:padding="20dp"
         android:visibility="gone">
 
         <TextView
@@ -93,30 +101,36 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="No hay conexión a Internet."
-            android:textColor="#D32F2F"
-            android:textSize="16sp" />
+            android:text="Error de conexión"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/btnReintentarOnline"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#212121"
+            android:background="@drawable/bg_boton_principal"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
             android:text="Reintentar"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF" />
 
         <Button
             android:id="@+id/btnVerGuardadasOffline"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_marginTop="8dp"
-            android:backgroundTint="#757575"
-            android:text="Ver guardadas en Room (Sin conexión)"
-            android:textColor="#FFFFFF" />
+            android:background="@drawable/bg_boton_borde"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="Ver guardadas sin conexión"
+            android:textAllCaps="false"
+            android:textColor="#1A1A1A" />
     </LinearLayout>
 
-    <!-- Lista donde van saliendo todas las prendas descargadas -->
+    <!-- Lista de productos -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerOnline"
         android:layout_width="match_parent"
@@ -124,13 +138,15 @@
         android:layout_marginTop="12dp"
         android:layout_weight="1" />
 
-    <!-- Botón de abajo del todoh para volver a la pantalla anterior -->
     <Button
         android:id="@+id/btnVolverCatalogo"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="12dp"
-        android:backgroundTint="#212121"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_boton_borde"
         android:text="Volver"
-        android:textColor="#FFFFFF" />
+        android:textAllCaps="false"
+        android:textColor="#1A1A1A"
+        android:textStyle="bold" />
+
 </LinearLayout>

@@ -1,82 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Permite hacer scroll si la descripción de la prenda es muy larga -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="#FAF9F6"
     android:fillViewport="true">
 
-    <!-- Contenedor vertical centrado para todos los datos de la prenda -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="22dp">
 
-        <!-- Foto grande del producto descargada de Internet -->
-        <ImageView
-            android:id="@+id/ivDetalleFoto"
-            android:layout_width="220dp"
-            android:layout_height="220dp"
-            android:scaleType="fitCenter" />
-
-        <!-- Nombre de la prenda -->
-        <TextView
-            android:id="@+id/tvDetalleTitulo"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:textColor="#212121"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:background="@drawable/bg_tarjeta_boutique"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <!-- Categoría a la que pertenece (hombre o mujer) -->
-        <TextView
-            android:id="@+id/tvDetalleCategoria"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="#757575"
-            android:textSize="15sp" />
+            <ImageView
+                android:id="@+id/ivDetalleFoto"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:scaleType="fitCenter" />
 
-        <!-- Precio del producto -->
-        <TextView
-            android:id="@+id/tvDetallePrecio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="#212121"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvDetalleTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Título"
+                android:textColor="#1A1A1A"
+                android:textSize="19sp"
+                android:textStyle="bold" />
 
-        <!-- Texto con la descripción completa -->
-        <TextView
-            android:id="@+id/tvDetalleDescripcion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textColor="#424242"
-            android:textSize="15sp" />
+            <TextView
+                android:id="@+id/tvDetalleCategoria"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Categoría"
+                android:textColor="#75716B"
+                android:textSize="13sp" />
 
-        <!-- Botón para guardar la prenda en Room y poder verla sin Internet -->
+            <TextView
+                android:id="@+id/tvDetallePrecio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Precio"
+                android:textColor="#1A1A1A"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="#E5E2DC" />
+
+            <TextView
+                android:id="@+id/tvDetalleDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:text="Descripción"
+                android:textColor="#4A4743"
+                android:textSize="14sp" />
+        </LinearLayout>
+
         <Button
             android:id="@+id/btnGuardarOnlineEnRoom"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="28dp"
-            android:backgroundTint="#212121"
-            android:text="Guardar en mi historial"
-            android:textColor="#FFFFFF" />
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_boton_principal"
+            android:text="Guardar en mi armario (Offline)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
-        <!-- Botón para volver atrás al catálogo -->
         <Button
             android:id="@+id/btnVolverDetalle"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="#757575"
-            android:text="Volver"
-            android:textColor="#FFFFFF" />
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_boton_borde"
+            android:text="Volver al catálogo"
+            android:textAllCaps="false"
+            android:textColor="#1A1A1A"
+            android:textStyle="bold" />
+
     </LinearLayout>
 </ScrollView>

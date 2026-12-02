@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 // Pantalla que enseña toda la información de una prenda de Internet y deja guardarla en el móvil
@@ -50,7 +51,10 @@ class DetalleOnlineActivity : ComponentActivity() {
 
         // Crea una prenda con los datos de Internet y la guarda en Room para verla sin conexión
         btnGuardar.setOnClickListener {
+            val uid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+
             val prendaParaRoom = Prenda(
+                userId = uid,
                 nombre = titulo,
                 talla = categoria,
                 precio = precio,

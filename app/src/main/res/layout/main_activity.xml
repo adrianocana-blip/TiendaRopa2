@@ -1,21 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Permite hacer scroll vertical si el contenido no cabe en pantallas pequeñas -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="#FAF9F6"
     android:fillViewport="true">
 
-    <!-- Contenedor principal en vertical centrado con fondo blanco -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingStart="32dp"
-        android:paddingTop="24dp"
-        android:paddingEnd="32dp"
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="24dp"
         android:paddingBottom="32dp">
+
+        <!-- Cabecera de bienvenida estilo boutique -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_tarjeta_boutique"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.14"
+                android:text="BIENVENIDO DE NUEVO"
+                android:textColor="#8E8A84"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSaludoUsuario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Hola..."
+                android:textColor="#1A1A1A"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <!-- Imagen principal de cabecera -->
         <ImageView
@@ -24,181 +54,232 @@
             android:adjustViewBounds="true"
             android:src="@drawable/modafoto" />
 
-        <!-- Subtítulo debajo de la imagen -->
+        <!-- Título y línea decorativa -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Elige tu prenda"
-            android:textColor="#757575"
-            android:textSize="16sp" />
+            android:layout_marginTop="12dp"
+            android:letterSpacing="0.08"
+            android:text="NUEVA PRENDA"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-        <!-- Línea gris decorativa -->
         <View
-            android:layout_width="120dp"
+            android:layout_width="40dp"
             android:layout_height="2dp"
             android:layout_marginTop="6dp"
-            android:background="#7C7C80" />
+            android:background="#1A1A1A" />
 
-        <!-- Caja de texto para escribir el nombre de la prenda -->
-        <EditText
-            android:id="@+id/textPrenda"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@null"
-            android:hint="Prenda"
-            android:inputType="text"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:textColor="#212121"
-            android:textColorHint="#757575"
-            android:textSize="17sp" />
-
-        <!-- Línea negra debajo del campo Prenda -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#212121" />
-
-        <!-- Caja de texto para escribir la talla -->
-        <EditText
-            android:id="@+id/textTalla"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@null"
-            android:hint="Talla"
-            android:inputType="text"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:textColor="#212121"
-            android:textColorHint="#757575"
-            android:textSize="17sp" />
-
-        <!-- Línea negra debajo del campo Talla -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#212121" />
-
-        <!-- Caja de texto numérica para poner el precio con decimales -->
-        <EditText
-            android:id="@+id/textPrecio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@null"
-            android:hint="Precio (€)"
-            android:inputType="numberDecimal"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:textColor="#212121"
-            android:textColorHint="#757575"
-            android:textSize="17sp" />
-
-        <!-- Línea negra debajo del campo Precio -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#212121" />
-
-        <!-- Fila horizontal con los botones para hacer foto o elegir de galería -->
+        <!-- Tarjeta blanca que agrupa el formulario -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_tarjeta_boutique"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <Button
-                android:id="@+id/btnCamara"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:backgroundTint="#424242"
-                android:text="Hacer foto"
-                android:textColor="#FFFFFF" />
+            <EditText
+                android:id="@+id/textPrenda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="Nombre de la prenda"
+                android:inputType="text"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:textColor="#1A1A1A"
+                android:textColorHint="#8E8A84"
+                android:textSize="16sp" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E5E2DC" />
+
+            <EditText
+                android:id="@+id/textTalla"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@null"
+                android:hint="Talla (S, M, L, 42...)"
+                android:inputType="text"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:textColor="#1A1A1A"
+                android:textColorHint="#8E8A84"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E5E2DC" />
+
+            <EditText
+                android:id="@+id/textPrecio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@null"
+                android:hint="Precio (€)"
+                android:inputType="numberDecimal"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:textColor="#1A1A1A"
+                android:textColorHint="#8E8A84"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E5E2DC" />
+
+            <!-- Botones de cámara y galería -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnCamara"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_boton_borde"
+                    android:text="Hacer foto"
+                    android:textAllCaps="false"
+                    android:textColor="#1A1A1A"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnGaleria"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_boton_borde"
+                    android:text="Galería"
+                    android:textAllCaps="false"
+                    android:textColor="#1A1A1A"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Vista previa de la foto -->
+            <ImageView
+                android:id="@+id/ivFotoPrenda"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <!-- Botón de ubicación GPS -->
             <Button
-                android:id="@+id/btnGaleria"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:backgroundTint="#424242"
-                android:text="Galería"
-                android:textColor="#FFFFFF" />
+                android:id="@+id/btnUbicacion"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_boton_borde"
+                android:text="Guardar ubicación tienda"
+                android:textAllCaps="false"
+                android:textColor="#1A1A1A"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvUbicacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="Ubicación: sin registrar"
+                android:textColor="#75716B"
+                android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- Vista previa de la foto hecha o elegida (oculta hasta que haya imagen) -->
-        <ImageView
-            android:id="@+id/ivFotoPrenda"
-            android:layout_width="140dp"
-            android:layout_height="140dp"
-            android:layout_marginTop="12dp"
-            android:scaleType="centerCrop"
-            android:visibility="gone" />
-
-        <!-- Botón para pedir las coordenadas GPS actuales -->
-        <Button
-            android:id="@+id/btnUbicacion"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="#424242"
-            android:text="Guardar ubicación tienda"
-            android:textColor="#FFFFFF" />
-
-        <!-- Texto donde salen la latitud y longitud guardadas -->
-        <TextView
-            android:id="@+id/tvUbicacion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Ubicación: sin registrar"
-            android:textColor="#757575"
-            android:textSize="14sp" />
-
-        <!-- Botón para guardar la prenda en Room y ver el resumen -->
+        <!-- Botón principal de Guardar -->
         <Button
             android:id="@+id/botonGuardar"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="#212121"
-            android:text="Guardar"
-            android:textColor="#FFFFFF" />
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_boton_principal"
+            android:text="Guardar prenda"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-        <!-- Botón para ir a la lista de prendas guardadas -->
-        <Button
-            android:id="@+id/botonHistorial"
+        <!-- Fila con Historial y Catálogo Online lado a lado -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#757575"
-            android:text="Ver historial"
-            android:textColor="#FFFFFF" />
+            android:orientation="horizontal">
 
-        <!-- Botón para abrir la tienda online de Internet -->
-        <Button
-            android:id="@+id/botonCatalogoOnline"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="#424242"
-            android:text="Catálogo Online (Internet)"
-            android:textColor="#FFFFFF" />
+            <Button
+                android:id="@+id/botonHistorial"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_boton_borde"
+                android:text="Historial"
+                android:textAllCaps="false"
+                android:textColor="#1A1A1A"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
-        <!-- Botón para vaciar todos los campos y empezar de cero -->
+            <Button
+                android:id="@+id/botonCatalogoOnline"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_boton_borde"
+                android:text="Catálogo Online"
+                android:textAllCaps="false"
+                android:textColor="#1A1A1A"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Botón para limpiar campos con el mismo tamaño -->
         <Button
             android:id="@+id/botonBorrar"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="48dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#BDBDBD"
-            android:text="Limpiar todo"
-            android:textColor="#212121" />
+            android:background="@drawable/bg_boton_borde"
+            android:text="Limpiar campos"
+            android:textAllCaps="false"
+            android:textColor="#75716B"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Separador fino antes de cerrar sesión -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="18dp"
+            android:background="#E5E2DC" />
+
+        <!-- Botón de cerrar sesión abajo del todo con el mismo ancho y alto -->
+        <Button
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_boton_borde"
+            android:text="Cerrar sesión"
+            android:textAllCaps="false"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </ScrollView>

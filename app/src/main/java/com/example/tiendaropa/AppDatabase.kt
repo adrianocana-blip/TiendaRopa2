@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 // Crea la base de datos local de Room con la tabla de prendas
-@Database(entities = [Prenda::class], version = 3)
+@Database(entities = [Prenda::class], version = 4)
 abstract class AppDatabase : RoomDatabase() {
 
     // Da acceso a las consultas (insertar, borrar, leer)

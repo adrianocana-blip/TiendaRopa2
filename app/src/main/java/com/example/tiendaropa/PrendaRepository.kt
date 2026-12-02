@@ -15,8 +15,8 @@ class PrendaRepository(private val dao: PrendaDao) {
         dao.insertar(prenda)
     }
 
-    // Recupera todas las prendas guardadas en Room
-    suspend fun obtenerGuardadasEnRoom(): List<Prenda> {
-        return dao.obtenerTodas()
+    // Recupera las prendas guardadas en Room del usuario conectado
+    suspend fun obtenerGuardadasEnRoom(uid: String): List<Prenda> {
+        return dao.obtenerPorUsuario(uid)
     }
 }

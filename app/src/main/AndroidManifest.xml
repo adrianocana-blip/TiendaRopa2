@@ -22,8 +22,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TiendaRopa">
 
+        <!-- Pantalla de Login como arranque principal -->
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.TiendaRopa"
@@ -33,6 +34,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Pantalla de Registro -->
+        <activity
+            android:name=".RegistroActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TiendaRopa"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla principal de la tienda -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.TiendaRopa"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".MainActivity2"
@@ -44,7 +60,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Pantallas del Catálogo Online -->
+        <!-- Catálogo Online -->
         <activity
             android:name=".CatalogoOnlineActivity"
             android:exported="false"

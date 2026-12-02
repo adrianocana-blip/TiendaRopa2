@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "893066786330",
+    "project_id": "tiendaropa-e66dc",
+    "storage_bucket": "tiendaropa-e66dc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:893066786330:android:699389b13f4325645883a3",
+        "android_client_info": {
+          "package_name": "com.example.tiendaropa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "893066786330-obpifp5fvk4cg7rihsstsvschh4aki18.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tiendaropa",
+            "certificate_hash": "ad4f9d93f0e4969e46d3623cb9564e7610993eb0"
+          }
+        },
+        {
+          "client_id": "893066786330-6t0rvh3j3lvc69b449b4a6ebls35qrf1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDkkNeiudrA3-oYNnmdzu0KJSHZ2EgeNc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "893066786330-6t0rvh3j3lvc69b449b4a6ebls35qrf1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 data class Prenda(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    val userId: String = "",
     val nombre: String,
     val talla: String,
     val precio: Double,

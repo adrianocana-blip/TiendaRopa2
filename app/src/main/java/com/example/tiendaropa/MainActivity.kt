@@ -20,6 +20,8 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -29,6 +31,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var ivFoto: ImageView
     private lateinit var tvUbicacion: TextView
     private lateinit var clienteUbicacion: FusedLocationProviderClient
+
+    // Firebase Authentication y Firestore
+    private lateinit var auth: FirebaseAuth
+    private lateinit var db: FirebaseFirestore
 
     // Variables para guardar la foto y las coordenadas antes de darle a Guardar
     private var fotoPath: String? = null
@@ -85,9 +91,45 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Inicializa Firebase y comprueba si hay sesión activa
+        auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
+        val usuarioActual = auth.currentUser
+
+        if (usuarioActual == null) {
+            irALogin()
+            return
+        }
+
         setContentView(R.layout.main_activity)
 
-        // Prepara la base de datos y el GPS
+        // Enlaza el saludo y el botón de cerrar sesión
+        val tvSaludoUsuario = findViewById<TextView>(R.id.tvSaludoUsuario)
+        val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
+
+        // Lee el perfil del usuario en Firestore usando su uid
+        db.collection("usuarios").document(usuarioActual.uid)
+            .get()
+            .addOnSuccessListener { documento ->
+                if (documento != null && documento.exists()) {
+                    val nombre = documento.getString("nombre") ?: "Usuario"
+                    tvSaludoUsuario.text = "Hola, $nombre"
+                } else {
+                    tvSaludoUsuario.text = "Hola, ${usuarioActual.email}"
+                }
+            }
+            .addOnFailureListener {
+                tvSaludoUsuario.text = "Hola, usuario"
+            }
+
+        // Cierra sesión en Firebase y vuelve a Login limpiando el historial
+        btnCerrarSesion.setOnClickListener {
+            auth.signOut()
+            irALogin()
+        }
+
+        // Prepara la base de datos Room y el GPS
         dao = AppDatabase.obtener(this).prendaDao()
         clienteUbicacion = LocationServices.getFusedLocationProviderClient(this)
 
@@ -136,6 +178,7 @@ class MainActivity : ComponentActivity() {
                 }
                 else -> {
                     val nuevaPrenda = Prenda(
+                        userId = usuarioActual.uid,
                         nombre = prendaTexto,
                         talla = tallaTexto,
                         precio = precioDouble,
@@ -188,6 +231,14 @@ class MainActivity : ComponentActivity() {
             tvUbicacion.text = "Ubicación: sin registrar"
             Toast.makeText(this, "Campos borrados", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    // Abre LoginActivity y borra el historial para no poder volver atrás
+    private fun irALogin() {
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 
     // Mira si hay permiso de cámara y si no lo pide
